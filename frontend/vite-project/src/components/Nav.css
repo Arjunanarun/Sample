@@ -1,0 +1,253 @@
+/* General container for the whole navbar */
+.navbar-container {
+  width: 100%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  color: #333;
+  position: fixed;
+  top: 0px;
+  left: 0;
+  z-index: 100;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar-container.scrolled {
+  background-color: #ffffff;
+}
+
+/* --- Desktop Navigation --- */
+.nav-desktop,
+.nav-mobile {
+  position: absolute;     /* both overlap at top */
+  width: 100%;
+  top: 0;
+  left: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.nav-desktop {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.nav-mobile {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+}
+
+/* --- Top Navigation Section --- */
+.nav-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1px 40px;
+  border-bottom: 1px solid #ada8a8;
+  height: 6rem;
+}
+
+.logo img {
+  position: relative;
+  top: 0px;
+  height: 11rem; /* Adjust height as needed */
+}
+
+.search-bar {
+  display: flex;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  overflow: hidden;
+  flex-grow: 0.5;
+  max-width: 500px;
+}
+
+.search-bar input {
+  border: none;
+  padding: 12px 15px;
+  width: 100%;
+  font-size: 16px;
+}
+
+.search-bar input:focus {
+  outline: none;
+}
+
+.search-button {
+  background-color: #006400;
+  color: white;
+  border: none;
+  padding: 0 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.cart-icon {
+  position: relative;
+  top: 2px;
+  left: 2px;
+  cursor: pointer;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.login-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* --- Bottom Navigation Section --- */
+.nav-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 40px;
+        border-bottom: 1px solid #ada8a8;
+
+}
+
+.browse-button {
+  background-color: #006400;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  padding: 15px 0;
+  display: block;
+}
+
+.main-nav a:hover {
+  color: #006400;
+}
+
+.contact-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* --- Mobile Specific --- */
+@media (max-width: 768px) {
+  .nav-desktop {
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+  }
+  .nav-mobile {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .mobile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    height: 6rem;
+    position: relative;
+    padding: 0 20px;
+      border-bottom: 1px solid #ada8a8;
+
+  }
+
+  .mobile-logo img {
+    height: 11rem;
+    object-fit: contain;
+  }
+
+  .mobile-icons {
+    position: absolute;
+    right: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .mobile-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 5px 40px;
+    height: auto;
+    position: relative;
+          border-bottom: 1px solid #ada8a8;
+
+  }
+
+  .hamburger {
+    font-size: 1rem;
+    background-color: inherit;
+    border: none;
+    position: absolute;
+    left: 1rem;
+  }
+
+  .mobile-call {
+    color: black;
+    border: none;
+    padding: 0.6rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: inherit;
+    position: absolute;
+    right: 1rem;
+  }
+
+  /* Mobile search bar */
+  .search-bar {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+    flex-grow: 0.5;
+    min-width: 100px;
+    max-width: 500px;
+  }
+}
