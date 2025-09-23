@@ -1,43 +1,29 @@
 import express from "express";
 import cors from 'cors';
 import bcrypt from 'bcrypt';
-import session from 'express-session';
 import jwt from 'jsonwebtoken';
 import cookieParser from "cookie-parser";
 const app=express();
+import dotenv from 'dotenv';
 import loginRoute from './Routes/Login.js';
-import mongoose, { mongo } from "mongoose";
+import {DatabaseConnect} from './config/db.js'; //importing named funcitons
 
-app.use(express.json())
-app.use(cookieParser())
+dotenv.config();  //load env file to use the values
+const PORT=process.env.PORT || 5000;
+DatabaseConnect(); // Establish Database Connection
+
+app.use(express.json()) // for Parsing the Request and Response
+app.use(cookieParser()) 
+app.use(express.urlencoded({extended:true})); // for Reading data from url form
 app.use(cors({
     origin: "http://localhost:5173", 
     credentials:true
-}));
-app.use(express.urlencoded({extended:true}));
-app.use('/log',loginRoute);
+})); //Cross Origin Resource sharing
+
+//Routes for Different Funtions
+app.use('/log',loginRoute);  
 
 
-mongoose.connect("mongodb+srv://arjunanarun:arjunanarun@cluster143.1rudfyl.mongodb.net/myDatabase?retryWrites=true&w=majority&appName=Cluster143")
-.then(()=>{
-    console.log('connected to db');
-})
-.catch((err)=>{
-    console.log('error connecting to db',err.message);
-})
-
-
-// app.use(session({
-//     secret:"secretkey",
-//     resave:false,
-//     saveUninitialized:false,
-//     cookie:{
-//         httpOnly:true,
-//         maxAge:100*60*60
-//     }
-// }))
-
-const PORT=4000;
 const hashpass=await bcrypt.hash("1234",10);
 const users=[{ph:7539930055 ,  password : hashpass }];
 
@@ -66,8 +52,6 @@ app.post('/api/login',async(req,res)=>{
 })
 
 const authMiddleware=(req,res,next)=>{
-    // const header=req.headers['authorization'];
-    // if(!header) return res.status(400).json({message:"No Authrization"});
     const token=req.cookies.token;
     if(!token)return res.status(400).json({message:"no token present"});
 
@@ -81,12 +65,7 @@ const authMiddleware=(req,res,next)=>{
 }
 
 app.get('/api/role',authMiddleware,async(req,res)=>{
-    // try{
-    // if(!req.session.user)return res.status(401).json({message:"Unauthorized"});
     res.status(200).json({role:req.user.role});
-    // }catch(err){
-    //     res.status(500).json({error:err.message})
-    // }
 })
 
 app.post('/api/product',authMiddleware,async(req,res)=>{
