@@ -1,65 +1,91 @@
-import React from 'react';
-import{useState,useEffect} from 'react';
+import React, { useContext } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './Login.css';
-import axios from 'axios';  
+import axios from 'axios';
+import { AuthContext } from './Context/AuthContext';
+const BaseUrl = import.meta.env.VITE_API_URL;
 
-const BaseUrl="http://localhost:4000/api/";
 const Login = () => {
-    const[ph,setPh]=useState(null);
-    const[pass,setPass]=useState(null);
-    const[role,setRole]=useState(null);
+    const [username, setUsername] = useState("");
+    const [password, setPass] = useState("");
+    const [mobilenum, setMobilenum] = useState("");
+    const [email, setEmail] = useState("");
 
-        const Auth=async()=>{
-            try{
-                const res= await axios.post(BaseUrl+"login",{
-                ph,
-                pass
-            },{withCredentials:true});
-            console.log("the response is",res.data.token)
-            }catch(err){
-                console.log("error Occured", err.response.data);
-            } 
+    const { user, login } = useContext(AuthContext);
+
+    const Auth = async () => {
+        try {
+            const res = await axios.post(BaseUrl + "login", {
+                username,
+                email,
+                mobilenum,
+                password,
+            }, { withCredentials: true });
+            login(username);
+            console.log("the response is", res.data.token)
+        } catch (err) {
+            console.log("error Occured", err.response.data);
         }
+    }
 
-        const Role=async()=>{
-            try{
-                const res=await axios.get(BaseUrl+"role",{
-                    withCredentials:true,
-                });
-                console.log(res.data.role);
-            }catch(err){
-                console.log("role error",err.message);
-            }  
+    const Oauth=async()=>{
+        try{
+            console.log( BaseUrl + "auth/google")
+            window.location.href = BaseUrl + "auth/google";
+            
+        }catch(err){
+            console.log(err.message)
         }
-        
-  return (
-    <>
-    <div className='login'>
-    <div className="login-container">
-        <p className="label">Enter Mobile Number</p>
-        <input 
-        type='text'
-        required={true}
-        className='login-ph-num'
-        placeholder='Enter Mobile Number'
-        onChange={(e)=>setPh(e.target.value)}
-        ></input>
+    }
 
-        <p className="label">Enter Password</p>
-        <input
-        type='password'
-        required={true}
-        className='login-pass'
-        placeholder='Enter Password'
-        onChange={(e)=>{setPass(e.target.value)}}
-        ></input>
+    return (
+        <>
+            <p>{user ? `${user}` : `no user`}</p>
+            <div className='login'>
+                <div className="login-container">
+                    <p className="label">Enter username</p>
+                    <input
+                        type='text'
+                        required={true}
+                        className='login-username'
+                        placeholder='Enter username'
+                        onChange={(e) => setUsername(e.target.value)}
+                    ></input>
 
-        <button className="submit" onClick={Auth}>Submit</button>
-        <button onClick={Role}>get role</button>
-    </div>
-    </div>
-    </>
-  )
+                    <p className="label">Enter email</p>
+                    <input
+                        type='text'
+                        required={true}
+                        className='login-email'
+                        placeholder='Enter email'
+                        onChange={(e) => setEmail(e.target.value)}
+                    ></input>
+
+                    <p className="label">Enter Mobile Number</p>
+                    <input
+                        type='number'
+                        required={true}
+                        className='login-num'
+                        placeholder='Enter username'
+                        onChange={(e) => setMobilenum(e.target.value)}
+                    ></input>
+
+
+                    <p className="label">Enter Password</p>
+                    <input
+                        type='password'
+                        required={true}
+                        className='login-pass'
+                        placeholder='Enter Password'
+                        onChange={(e) => setPass(e.target.value)}
+                    ></input>
+
+                    <button className="submit" onClick={Auth}>Submit</button>
+                    <button onClick={Oauth}>google</button>
+                </div>
+            </div>
+        </>
+    )
 }
 
 export default Login
